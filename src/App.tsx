@@ -1,4 +1,3 @@
-import { useMemo, useState } from "react";
 import "./App.css";
 import { projects, coreSkills, additionalSkills, developmentTools } from "./data";
 function App() {
