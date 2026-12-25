@@ -1,5 +1,19 @@
+import { motion } from "motion/react";
+import {
+  BriefcaseBusiness,
+  CalendarDays,
+  Code2,
+} from "lucide-react";
+
 import "./App.css";
-import { projects, coreSkills, additionalSkills, developmentTools } from "./data";
+
+import {
+  projects,
+  coreSkills,
+  additionalSkills,
+  developmentTools,
+  workExperience,
+} from "./data";
 function App() {
   // const [activeCategory, setActiveCategory] = useState("All");
   // const filteredSkills = useMemo(
@@ -21,7 +35,9 @@ function App() {
           <a href="#home" className="active">Home</a>
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
+        
           <a href="#projects">Projects</a>
+          <a href="#work">Work</a>
           <a href="#contact">Contact</a>
         </nav>
         <a className="nav-cta" href="#contact">Let's talk <span>↗</span></a>
@@ -199,6 +215,115 @@ function App() {
           ))}
         </div>
       </section>
+
+
+{/* WORK EXPERIENCE */}
+<section className="work-section section-wrap" id="work">
+
+  <motion.div
+    className="section-heading"
+    initial={{ opacity: 0, y: 25 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.2 }}
+    transition={{ duration: 0.5 }}
+  >
+    <div>
+      <span className="section-kicker">
+        PROFESSIONAL JOURNEY
+      </span>
+
+      <h2>
+        Work Experience<span>.</span>
+      </h2>
+
+      <p>
+        Practical experience and opportunities to grow as a developer.
+      </p>
+    </div>
+
+    <span className="section-index">04 / EXPERIENCE</span>
+  </motion.div>
+
+  <div className="work-timeline">
+
+    {workExperience.map((work, index) => (
+      <motion.article
+        className="work-card"
+        key={work.id}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{
+          duration: 0.5,
+          delay: index * 0.12,
+        }}
+      >
+        <div className="work-timeline-marker">
+          <span />
+        </div>
+
+        <div className="work-card-inner">
+
+          <div className="work-top">
+            <div className="work-company">
+              <div className="work-company-icon">
+                <BriefcaseBusiness size={23} strokeWidth={1.7} />
+              </div>
+
+              <div>
+                <span className="section-kicker">
+                  {work.category}
+                </span>
+
+                <h3>{work.company}</h3>
+              </div>
+            </div>
+
+            <span className={`work-status ${
+              work.status === "Current" ? "is-current" : ""
+            }`}>
+              {work.status === "Current" && (
+                <span className="status-dot" />
+              )}
+              {work.status === "Current"
+                ? "Currently Working"
+                : "Completed"}
+            </span>
+          </div>
+
+          <div className="work-details">
+            <h4>{work.role}</h4>
+
+            <div className="work-period">
+              <CalendarDays size={14} />
+              <span>{work.period}</span>
+            </div>
+          </div>
+
+          <p className="work-description">
+            {work.description}
+          </p>
+
+          <div className="work-tech-heading">
+            <Code2 size={15} />
+            <span>AREA OF WORK</span>
+          </div>
+
+          <div className="work-technologies">
+            {work.technologies.map((technology) => (
+              <span key={technology}>
+                {technology}
+              </span>
+            ))}
+          </div>
+
+        </div>
+      </motion.article>
+    ))}
+
+  </div>
+</section>
+
 
       <section className="contact-section section-wrap" id="contact">
         <div><span className="section-kicker">HAVE A PROJECT IN MIND?</span><h2>Let's build something<br /><span>meaningful.</span></h2><p>I'm open to learning opportunities, collaborations and conversations about software development.</p></div>

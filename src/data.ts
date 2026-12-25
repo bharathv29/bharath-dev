@@ -77,3 +77,27 @@ export const projects: Project[] = [
     visual: "coffee",
   },
 ];
+export type WorkExperience = {
+  id: number;
+  company: string;
+  role: string;
+  period: string;
+  status: "Current" | "Completed";
+  description: string;
+  category: string;
+  technologies: string[];
+};
+
+export const workExperience: WorkExperience[] = [
+  {
+    id: 1,
+    company: "Datheon",
+    role: "Full Stack Development Intern",
+    period: "Present",
+    status: "Current",
+    category: "INTERNSHIP",
+    description:
+      "Currently gaining practical experience in full-stack development through internship-based work and hands-on software development tasks.",
+    technologies: ["Full Stack Development"],
+  },
+];
