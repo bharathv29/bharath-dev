@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 
 import "./App.css";
-
+import { useState } from "react";
 import {
   projects,
   coreSkills,
@@ -15,33 +15,50 @@ import {
   workExperience,
 } from "./data";
 function App() {
-  // const [activeCategory, setActiveCategory] = useState("All");
-  // const filteredSkills = useMemo(
-  //   () =>
-  //     activeCategory === "All"
-  //       ? skills
-  //       : skills.filter((skill) => skill.category === activeCategory),
-  //   [activeCategory]
-  // );
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <main>
-      <header className="site-header">
-        <a className="brand" href="#home" aria-label="Bharath home">
-          <span className="brand-mark">&lt;/&gt;</span>
-          <span>Bharath <b>V.</b></span>
-        </a>
-        <nav className="nav-links" aria-label="Main navigation">
-          <a href="#home" className="active">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-        
-          <a href="#projects">Projects</a>
-          <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a className="nav-cta" href="#contact">Let's talk <span>↗</span></a>
-      </header>
+   
+<main>
+  <header className="site-header">
+    <a className="brand" href="#home" aria-label="Bharath home">
+      <span className="brand-mark">&lt;/&gt;</span>
+      <span>Bharath <b>V</b></span>
+    </a>
+
+    <button
+      className={`menu-toggle ${menuOpen ? "open" : ""}`}
+      onClick={() => setMenuOpen(!menuOpen)}
+      aria-label={menuOpen ? "Close menu" : "Open menu"}
+      aria-expanded={menuOpen}
+      aria-controls="main-navigation"
+    >
+      <span />
+      <span />
+      <span />
+    </button>
+
+    <nav
+      id="main-navigation"
+      className={`nav-links ${menuOpen ? "menu-open" : ""}`}
+      aria-label="Main navigation"
+    >
+      <a href="#home" className="active" onClick={() => setMenuOpen(false)}>Home</a>
+      <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+      <a href="#skills" onClick={() => setMenuOpen(false)}>Skills</a>
+      <a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a>
+      <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
+      <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+    </nav>
+
+    <a className="nav-cta" href="#contact">
+      Let's talk <span>↗</span>
+    </a>
+  </header>
+
+  {/* Remaining portfolio sections */}
+
+
 <section className="hero section-wrap" id="home">
   <div className="hero-copy">
     <div className="eyebrow">
@@ -336,9 +353,9 @@ function App() {
       </section>
 
       <footer className="site-footer section-wrap">
-        <a className="brand" href="#home"><span className="brand-mark">&lt;/&gt;</span><span>Bharath <b>V.</b></span></a>
+        <a className="brand" href="#home"><span className="brand-mark">&lt;/&gt;</span><span>Bharath <b>V</b></span></a>
         <span>Build with curiosity. Improve with every commit.</span>
-        <span>© {new Date().getFullYear()} Bharath V.</span>
+        <span>© {new Date().getFullYear()} Bharath V</span>
       </footer>
     </main>
   );
